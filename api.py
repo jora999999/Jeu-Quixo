@@ -28,7 +28,15 @@ def initialiser_partie(idul, secret):
         tuple: Tuple de 3 éléments constitué de l'identifiant de la partie en cours,
             de la liste des joueurs et de l'état du plateau.
     """
-    pass
+    rep = requests.post(URL, auth=(idul, secret))
+    if rep.status_code == 200:
+        data = rep.json()
+        return (data['id'], data['joueurs'], data['état'])
+    if rep.status_code == 401:
+        raise PermissionError(rep.json()['message'])
+    if rep.status_code == 406:
+        raise RuntimeError(rep.json()['message'])
+    raise ConnectionError("text")
 
 
 def jouer_un_coup(id_partie, origine, direction, idul, secret):
@@ -55,4 +63,15 @@ def jouer_un_coup(id_partie, origine, direction, idul, secret):
         tuple: Tuple de 3 éléments constitué de l'identifiant de la partie en cours,
             de la liste des joueurs et de l'état du plateau.
     """
-    pass
+    rep = requests.put(URL, auth=(idul, secret), json={"origine":origine, "direction":direction})
+    if rep.status_code == 200:
+        data = rep.json()
+        if data['gagnant']:
+            raise StopIteration(data['gagnant'])
+        return (data['id'], data['joueurs'], data['état'])
+    if rep.status_code == 401:
+        raise PermissionError(rep.json()['message'])
+    if rep.status_code == 406:
+        raise RuntimeError(rep.json()['message'])
+    raise ConnectionError("text")
+
