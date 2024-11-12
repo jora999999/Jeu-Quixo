@@ -63,7 +63,8 @@ def jouer_un_coup(id_partie, origine, direction, idul, secret):
         tuple: Tuple de 3 éléments constitué de l'identifiant de la partie en cours,
             de la liste des joueurs et de l'état du plateau.
     """
-    rep = requests.put(URL, auth=(idul, secret), json={"origine":origine, "direction":direction})
+    rep = requests.put(f"{URL}partie/{id_partie}/"
+                       , auth=(idul, secret), json={"origine":origine, "direction":direction})
     if rep.status_code == 200:
         data = rep.json()
         if data['gagnant']:
@@ -74,4 +75,3 @@ def jouer_un_coup(id_partie, origine, direction, idul, secret):
     if rep.status_code == 406:
         raise RuntimeError(rep.json()['message'])
     raise ConnectionError("text")
-
