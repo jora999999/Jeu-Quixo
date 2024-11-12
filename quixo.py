@@ -16,7 +16,8 @@ def interpréter_la_commande():
         Namespace: Un objet Namespace tel que retourné par parser.parse_args().
             Cet objet aura l'attribut «idul» représentant l'idul du joueur.
     """
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(description="Quixo")
+    parser.add_argument( "idul", help="IDUL du joueur" )
 
     # Complétez le code ici
     # vous pourriez aussi avoir à ajouter des arguments dans ArgumentParser(...)
@@ -33,7 +34,7 @@ def formater_entête(joueurs):
     Returns:
         str: Chaîne de caractères représentant la légende.
     """
-    pass
+    return f"Légende:\n   X={joueurs[0]}\n   O={joueurs[1]}"
 
 
 def formater_le_damier(plateau):
@@ -45,7 +46,15 @@ def formater_le_damier(plateau):
     Returns:
         str: Chaîne de caractères représentant le plateau.
     """
-    pass
+    ch = "   " + '-' * 19 + '\n'
+    for i in range(5):
+        ch+= str(i+1)+" "+make_data_line(plateau[i])+'\n'
+        if i != 4:
+            ch+= "  "+make_sep_line()+'\n'
+        else:
+            ch += "--"+make_sep_line()+'\n'
+    ch += "  | 1   2   3   4   5 |"
+    return ch
 
 
 def formater_le_jeu(joueurs, plateau):
@@ -60,7 +69,7 @@ def formater_le_jeu(joueurs, plateau):
     Returns:
         str: Chaîne de caractères représentant le jeu.
     """
-    pass
+    return formater_entête(joueurs) + '\n' + formater_le_damier(plateau)
 
 
 def choisir_un_coup():
@@ -75,4 +84,7 @@ def choisir_un_coup():
         Donnez la position d'origine du bloc (x,y) :
         Quelle direction voulez-vous insérer? ('haut', 'bas', 'gauche', 'droite') :
     """
-    pass
+    origine = [int(x) for x in input("Donnez la position d'origine du cube (x,y) : ").split(',')]
+    direction = input("Quelle direction voulez-vous insérer? ('haut', 'bas', 'gauche', 'droite') : "
+                      )
+    return (origine, direction)
