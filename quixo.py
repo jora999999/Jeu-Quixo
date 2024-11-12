@@ -37,6 +37,52 @@ def formater_entête(joueurs):
     return f"Légende:\n   X={joueurs[0]}\n   O={joueurs[1]}"
 
 
+def make_data_line(values):
+    """Creates a data line for the function formater_le_damier.
+
+    Args:
+        values (list): A list of characters Either O, X or whitespace.
+
+    Returns:
+        str: String representing one line of the Data.
+    """
+
+    # initialiser une variable d'accumulation pour la ligne
+    res = '|'
+
+    # si aucune valeur, retourner une chaîne vide
+    if len(values) == 0:
+        return res
+
+    # pour chaque valeur
+    for x in values:
+        # s'assurer que la valeur est sous la forme d'une chaîne
+        if not isinstance(x, str):
+            raise TypeError()
+
+        # s'assurer que la chaîne est de longueur unitaire
+        if len(x) != 1:
+            raise ValueError()
+
+        # ajouter la valeur courante
+        res += f' {x} |'
+    return res
+
+
+def make_sep_line():
+    """Creates a seperation line for the function formater_le_damier.
+
+    Args:
+
+    Returns:
+        str: String representing one seperation line.
+    """
+    res = "|"
+    res += "---|" * 5
+    return res
+
+
+
 def formater_le_damier(plateau):
     """Formater la représentation graphique du plateau.
 
